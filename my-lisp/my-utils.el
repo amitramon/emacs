@@ -95,6 +95,7 @@
   (set-mark-command 1))
 
 (global-set-key (kbd "M-`") 'jump-to-mark)
+(global-set-key (kbd "C-c C-SPC") 'jump-to-mark)
 
 (defun exchange-point-and-mark-no-activate ()
   "Identical to \\[exchange-point-and-mark] but will not activate the region."

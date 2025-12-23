@@ -1,4 +1,4 @@
-;;; init --- Emacs init file
+;;; init --- Emacs init file  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 
@@ -7,6 +7,11 @@
 
 
 ;;; Code:
+
+;; Produce backtraces when errors occur: can be helpful to diagnose
+;; startup issues
+;;(setq debug-on-error t)
+
 
 (defun load-user-host-file ()
   "Load a file specific to the machine."
@@ -34,6 +39,9 @@
 (my/update-path "~/.local/bin")
 (my/update-path "/usr/local/bin") ;; for mac
 
+;;; Set the SSH sock file
+(setenv "SSH_AUTH_SOCK" (concat (getenv "HOME") "/.ssh/ssh_auth_sock"))
+
 ;; hack to allow connecting to elpa (bug in emacs)
 (setq gnutls-algorithm-priority "NORMAL:-VERS-TLS1.3")
 
@@ -60,8 +68,9 @@
 
 ;;;(load "dictionary")
 
-(load "keychain-environment")
-(keychain-refresh-environment)
+;;; 2024-11-04 It seems keys are handled without a need for ssh-agent
+;; (load "keychain-environment")
+;; (keychain-refresh-environment)
 
 
 
@@ -88,11 +97,6 @@
 
 (setq default-input-method "hebrew")
 (setq-default bidi-display-reordering t)
-;; (windmove-default-keybindings)
-(global-set-key (kbd "C-c <left>")  'windmove-left)
-(global-set-key (kbd "C-c <right>") 'windmove-right)
-(global-set-key (kbd "C-c <up>")    'windmove-up)
-(global-set-key (kbd "C-c <down>")  'windmove-down)
 
 ;------------------------------------------------------------
 ; Load my libraries
@@ -108,25 +112,95 @@
 (load "my-org")	     ; org-mode settings
 (load "my-desktop")  ; desktop-mode settings
 
-(load "setup-python.el")
+;;(load "setup-python.el")
+;;(load "setup-elpy-python.el")
+;;(load "set-python-new.el")
+(load "treesit-python-setup.el")
+
 
 ;; Clojure for the brave and true - below
 ;; For editing lisps
-(load "elisp-editing.el")
+;;;;; (load "elisp-editing.el")
 ;; Langauage-specific
-(load "setup-clojure.el")
+;;;;; (load "setup-clojure.el")
 
 ;; (load "setup-R.el")
-(load "setup-ess.el")
+;;;;; (load "setup-ess.el")
 ;; (load "lclzmodules-helper.el")
 
 ;; (load "setup-js.el")
 (load "my-comint.el")
 (load "my-db-config.el")
 
-(load "set-ligature.el")
+;;; amit-vm
+;; (load "set-ligature.el")
+
 ;;; specific settings for host
 (load-user-host-file)
+
+
+;------------------------------------------------------------
+; Coding utilities
+;------------------------------------------------------------
+
+;; https://olddeuteronomy.github.io/post/python-programming-in-emacs/
+
+(require 'flymake)
+(require 'eglot)
+
+(defun my/flymake-toggle-diagnostics-buffer ()
+  (interactive)
+  ;; Check if we are in the diagnostics buffer.
+  (if (string-search "*Flymake diagnostics" (buffer-name))
+      (delete-window)
+    (progn
+      ;; Activate the Flymake diagnostics buffer.
+      ;; and switch to it
+      (flymake-show-buffer-diagnostics)
+      (let ((name (flymake--diagnostics-buffer-name)))
+        (if (get-buffer name)
+            (switch-to-buffer-other-window name)
+          (error "No Flymake diagnostics buffer found")
+          )))))
+
+(global-set-key (kbd "C-c x b") #'my/flymake-toggle-diagnostics-buffer)
+
+;; Additional bindings.
+;; (global-set-key (kbd "C-c f b") #'flymake-show-buffer-diagnostics)
+;; (global-set-key (kbd "C-c f p") #'flymake-show-project-diagnostics)
+
+;;;; `COMPANY'
+(use-package company
+  :ensure t
+  :config
+  (setq company-idle-delay 0)
+  (setq company-minimum-prefix-length 2)
+  (setq company-show-numbers t)
+  ;; To prevent default down-casing.
+  ;; https://emacs.stackexchange.com/questions/10837/how-to-make-company-mode-be-case-sensitive-on-plain-text
+  (setq company-dabbrev-downcase nil)
+  ;; 2023-01-13 From a Reddit post on mixed case issue.
+  (setq company-dabbrev-ignore-case nil)
+  (setq company-dabbrev-code-ignore-case nil))
+
+;; Use `company' everywhere.
+(add-hook 'after-init-hook 'global-company-mode)
+
+;; (add-hook 'python-mode-hook 'eglot-ensure)
+;; (add-hook 'python-ts-mode-hook 'eglot-ensure)
+;; (add-to-list 'major-mode-remap-alist '(python-mode . python-ts-mode))
+
+
+;; (use-package yaml-ts-mode
+;;   ;; :straight (:type built-in)
+;;   :mode "\\.ya?ml\\'")
+
+(use-package docker
+  :ensure t
+  :bind ("C-c z" . docker))
+
+(use-package docker-tramp
+  :ensure t)
 
 ;------------------------------------------------------------
 ; UI & Fonts
@@ -156,6 +230,13 @@
 ;; (add-to-list 'default-frame-alist '(font . "Lucida Sans
 ;; Typewriter-10"))
 
+;;; Set fonts for Hebrew
+;; setting the size make it fixed, and it doesn't change with `text-scale-adjust`
+;; (set-fontset-font "fontset-default" 'hebrew (font-spec :family "FreeMono" :size 17))
+
+;; amit-vm
+;; (set-fontset-font "fontset-default" 'hebrew (font-spec :family "FreeMono"))
+
 (message "loading solarized-dark...")
 (load-theme 'solarized-dark t)
 ;; (load-theme 'wombat t)
@@ -179,16 +260,18 @@
 ; Misc settings
 ;------------------------------------------------------------
 
+;; (setq next-line-add-newlines t)       ; automatically add new line with next-line
 (setq help-window-select t)		; move to help window
 
 (setq vc-follow-symlinks t)		; automatically follow symbolic links to files
+
+(windmove-default-keybindings)
 
 ;; recentf stuff
 (require 'recentf)
 (setq recentf-auto-cleanup 'never) ;; disable before we start recentf!
 (recentf-mode 1)			; remember recent files
 (setq recentf-max-menu-items 25)
-;; (global-set-key "C-x C-r" 'recentf-open-files)
 
 ; set unicode data file location. (used by what-cursor-position)
 ; UnicodeData.txt is provided by Debian's package unicode-data

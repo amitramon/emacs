@@ -5,6 +5,8 @@
 ;; (setq org-agenda-files (list "~/org/personal.org"
 ;; 			     "~/org/notes.org"))
 
+(setq org-default-notes-file (concat org-directory "/notes.org"))
+
 (setq org-agenda-files
       (list
        "~/org/notes.org"
@@ -21,9 +23,25 @@
  'org-babel-load-languages
  '((emacs-lisp . t) (python . t) (R . t)))
 
-;; stop emacs asking for confirmation
-(setq org-confirm-babel-evaluate nil)
+;;; Stop emacs asking for confirmation - not recommended, see help
+;; (setq org-confirm-babel-evaluate nil)
+
+;;; Set a filter function for excluding some languages from
+;;; confirmation in code blocks. Also risky, use carefully.
+;; (defun my-org-confirm-babel-evaluate (lang body)
+;;   (not (or (string= lang "R")
+;;            (string= lang "python")
+;;            (string= lang "shell")
+;;            (string= lang "elisp")
+;;            (string= lang "emacs-lisp")
+;;            (string= lang "julia")
+;;            (string= lang "latex"))))
+;; (setq org-confirm-babel-evaluate 'my-org-confirm-babel-evaluate)
+
 (setq org-src-fontify-natively t)
+
+(setq org-babel-python-command "python3")
+
 
 ;; (setq org-agenda-custom-commands
 ;;     '(("w" todo "WAITING" nil)

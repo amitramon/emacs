@@ -31,15 +31,15 @@
 ;;; and tha mapc expression below it
 (setq my-packages-package-list
       '(;; add the ein package (Emacs ipython notebook)
-	ein
+	;; ein
 
 	;; python development environment
-	elpy
+	;; elpy
 
 	;; beutify python code
-	py-autopep8
+	;; py-autopep8
 
-	blacken
+	;; blacken
 
 	;; git emacs interface
 	magit
@@ -75,7 +75,7 @@
 	lua-mode
 
 	;; major modes for fvwm config files
-	fvwm-mode
+	;; fvwm-mode
 
 	;; treat undo history as a tree
 	;; undo-tree
@@ -131,34 +131,37 @@
 	xkcd
 
 	;; Clojure exercises
-	4clojure
+	;; 4clojure
 
 	;; needed by org-mode to generate HTML
 	htmlize
 
 	;; R
-	ess
+	;; ess
 	;; ess-R-data-view
-	ess-smart-equals
+	;; ess-smart-equals
 	;; ess-smart-underscore
 	;; ess-view
-	polymode
-	poly-markdown
-	poly-R
+	;; polymode
+	;; poly-markdown
+	;; poly-R
 
 	use-package
 
 	mwim
 
-	flycheck
+	;; flycheck
 
 	ws-butler
 
-	csv-mode
+	;; csv-mode
 
 	protobuf-mode
 
 	projectile
+
+	;; tree-sitter
+	;; tree-sitter-langs
 	)
       )
 

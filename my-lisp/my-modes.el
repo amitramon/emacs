@@ -116,3 +116,8 @@ otherwise to the begining of text."
 			       'xkcd-get)
 			     ))
 
+(add-hook 'org-mode-hook '(lambda ()
+			      (define-key org-mode-map
+				(kbd "C-c M-,")
+				'org-insert-structure-template)
+			      ))
