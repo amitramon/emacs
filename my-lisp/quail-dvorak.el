@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (require 'quail)
 
 (add-to-list 'quail-keyboard-layout-alist

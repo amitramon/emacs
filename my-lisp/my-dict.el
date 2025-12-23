@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (setq dictionary-use-single-buffer t)
 (setq dictionary-server "localhost")
 

@@ -1,5 +1,4 @@
-;;
-;;
+;; -*- lexical-binding: t; -*-
 
 ;; t is the default value
 ;; (setq desktop-restore-frames t)

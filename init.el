@@ -191,17 +191,6 @@
 ;; (add-to-list 'major-mode-remap-alist '(python-mode . python-ts-mode))
 
 
-;; (use-package yaml-ts-mode
-;;   ;; :straight (:type built-in)
-;;   :mode "\\.ya?ml\\'")
-
-(use-package docker
-  :ensure t
-  :bind ("C-c z" . docker))
-
-(use-package docker-tramp
-  :ensure t)
-
 ;------------------------------------------------------------
 ; UI & Fonts
 ;------------------------------------------------------------
@@ -260,7 +249,6 @@
 ; Misc settings
 ;------------------------------------------------------------
 
-;; (setq next-line-add-newlines t)       ; automatically add new line with next-line
 (setq help-window-select t)		; move to help window
 
 (setq vc-follow-symlinks t)		; automatically follow symbolic links to files

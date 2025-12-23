@@ -1,4 +1,4 @@
-;;; my-utils.el --- miscellaneous utilities
+;;; my-utils.el --- miscellaneous utilities  -*- lexical-binding: t; -*-
 
 ;; Author: Amit Ramon <amit@riseup.net>
 
