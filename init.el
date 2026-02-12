@@ -39,6 +39,16 @@
 (my/update-path "~/.local/bin")
 (my/update-path "/usr/local/bin") ;; for mac
 
+;;; Set SSH sock file: my ssh config runs a script on any login which
+;;; symlinks the SSH socket file to a fixed-name file, to enable to
+;;; easily find the socket file. Let Emacs use it.
+(setenv "SSH_AUTH_SOCK" (concat (getenv "HOME") "/.ssh/ssh_auth_sock"))
+;;; Old method was to use keychain, but it seems that SHH keys are
+;;; handled without a need for ssh-agent
+;; (load "keychain-environment")
+;; (keychain-refresh-environment)
+
+
 ;; hack to allow connecting to elpa (bug in emacs)
 (setq gnutls-algorithm-priority "NORMAL:-VERS-TLS1.3")
 
@@ -64,9 +74,6 @@
 ;;; (add-to-list 'load-path "~/src/dictionary-el")
 
 ;;;(load "dictionary")
-
-(load "keychain-environment")
-(keychain-refresh-environment)
 
 
 
