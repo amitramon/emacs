@@ -100,11 +100,6 @@
 
 (setq default-input-method "hebrew")
 (setq-default bidi-display-reordering t)
-;; (windmove-default-keybindings)
-(global-set-key (kbd "C-c <left>")  'windmove-left)
-(global-set-key (kbd "C-c <right>") 'windmove-right)
-(global-set-key (kbd "C-c <up>")    'windmove-up)
-(global-set-key (kbd "C-c <down>")  'windmove-down)
 
 ;------------------------------------------------------------
 ; Load my libraries
@@ -120,23 +115,29 @@
 (load "my-org")	     ; org-mode settings
 (load "my-desktop")  ; desktop-mode settings
 
-(load "setup-python.el")
+;;(load "setup-python.el")
+;;(load "setup-elpy-python.el")
+;;(load "set-python-new.el")
+(load "treesit-python-setup.el")
+
 
 ;; Clojure for the brave and true - below
 ;; For editing lisps
-(load "elisp-editing.el")
+;;;;; (load "elisp-editing.el")
 ;; Langauage-specific
-(load "setup-clojure.el")
+;;;;; (load "setup-clojure.el")
 
 ;; (load "setup-R.el")
-(load "setup-ess.el")
+;;;;; (load "setup-ess.el")
 ;; (load "lclzmodules-helper.el")
 
 ;; (load "setup-js.el")
 (load "my-comint.el")
 (load "my-db-config.el")
 
-(load "set-ligature.el")
+;;; amit-vm
+;; (load "set-ligature.el")
+
 ;;; specific settings for host
 (load-user-host-file)
 
@@ -168,6 +169,13 @@
 ;; (add-to-list 'default-frame-alist '(font . "Lucida Sans
 ;; Typewriter-10"))
 
+;;; Set fonts for Hebrew
+;; setting the size make it fixed, and it doesn't change with `text-scale-adjust`
+;; (set-fontset-font "fontset-default" 'hebrew (font-spec :family "FreeMono" :size 17))
+
+;; amit-vm
+;; (set-fontset-font "fontset-default" 'hebrew (font-spec :family "FreeMono"))
+
 (message "loading solarized-dark...")
 (load-theme 'solarized-dark t)
 ;; (load-theme 'wombat t)
@@ -195,12 +203,13 @@
 
 (setq vc-follow-symlinks t)		; automatically follow symbolic links to files
 
+(windmove-default-keybindings)
+
 ;; recentf stuff
 (require 'recentf)
 (setq recentf-auto-cleanup 'never) ;; disable before we start recentf!
 (recentf-mode 1)			; remember recent files
 (setq recentf-max-menu-items 25)
-;; (global-set-key "C-x C-r" 'recentf-open-files)
 
 ; set unicode data file location. (used by what-cursor-position)
 ; UnicodeData.txt is provided by Debian's package unicode-data
