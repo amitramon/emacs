@@ -3,6 +3,8 @@ session*
 recentf
 tramp
 bookmarks
+system-config
+misc-old
 
 cider-history
 eshell
@@ -12,7 +14,7 @@ xkcd
 
 # Compiled
 *.elc
-
+*.eld
 # Packaging
 .cask
 

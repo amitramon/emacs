@@ -15,7 +15,18 @@
 
 (defun load-user-host-file ()
   "Load a file specific to the machine."
-  (let ((host-file (concat user-emacs-directory (system-name) ".el")))
+  (let ((host-file (concat user-emacs-directory "system-config/" (system-name) ".el")))
+    (when (file-exists-p host-file)
+	  (load host-file))))
+
+(defun load-user-host-safe-file ()
+  "Load a file specific to the machine.
+
+  As opposed to 'load-user-host-file', this function uses a directory
+  which is not under the Emacs config directory, to lower the chance of
+  accidentally pushing files in it into into git.
+  "
+  (let ((host-file (concat "~/.emacs-system-config/" (system-name) ".el")))
     (when (file-exists-p host-file)
 	  (load host-file))))
 
@@ -30,7 +41,7 @@
   (concat user-emacs-directory
 	  (convert-standard-filename relpath)))
 
-(add-to-list 'load-path (my/rel-to-emacs-dir-path "my-lisp"))
+(add-to-list 'load-path (my/rel-to-emacs-dir-path "elisp"))
 
 ;;; When running Emacs as a systemd user service it doesn't pick the
 ;;; user's path, so we update it here
@@ -133,14 +144,14 @@
 
 ;; (load "setup-js.el")
 (load "my-comint.el")
-(load "my-db-config.el")
+;; (load "my-db-config.el")
 
 ;;; amit-vm
 ;; (load "set-ligature.el")
 
 ;;; specific settings for host
 (load-user-host-file)
-
+(load-user-host-safe-file)
 
 ;------------------------------------------------------------
 ; Coding utilities
