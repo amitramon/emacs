@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 
 (setq frame-background-mode 'dark) ; tell rst about my background
 (require 'font-lock)

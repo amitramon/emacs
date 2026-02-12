@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 ;; org-mode settings
 (require 'org)
 (setq org-log-done t)

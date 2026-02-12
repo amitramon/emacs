@@ -1,4 +1,4 @@
-;;; init --- Emacs init file
+;;; init --- Emacs init file  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 
@@ -7,6 +7,11 @@
 
 
 ;;; Code:
+
+;; Produce backtraces when errors occur: can be helpful to diagnose
+;; startup issues
+;;(setq debug-on-error t)
+
 
 (defun load-user-host-file ()
   "Load a file specific to the machine."

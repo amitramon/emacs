@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 ;; (define-key global-map "\C-x\C-m"   'exwecute-extended-command)
 ;; (define-key global-map "\C-x\C-k"   'kill-region) ; default bind: edit-kbd-macro
 ;; (define-key global-map "\C-w"       'backward-kill-word) ; default bind: kill-region

@@ -1,4 +1,6 @@
-; my personal abbreviations
+;; -*- lexical-binding: t; -*-
+
+;; my personal abbreviations
 (define-abbrev-table 'global-abbrev-table '(
 ;; math/unicode symbols
     ("tin" "∈" nil 0)
