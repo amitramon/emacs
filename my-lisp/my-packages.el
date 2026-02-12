@@ -32,21 +32,21 @@
 ;;; and tha mapc expression below it
 (setq my-packages-package-list
       '(;; add the ein package (Emacs ipython notebook)
-	ein
+	;; ein
 
 	;; python development environment
-	elpy
+	;; elpy
 
 	;; beutify python code
-	py-autopep8
+	;; py-autopep8
 
-	blacken
+	;; blacken
 
 	;; git emacs interface
-	magit
+	;; magit
 
 	;; load ssh-agent environment variables
-	keychain-environment
+	;; keychain-environment
 
 	;; debuggers front end
 	realgud
@@ -55,28 +55,28 @@
 	;; multi-web-mode
 
 	;; major mode for editing web templates
-	web-mode
+	;; web-mode
 
 	;; docker modes
-	docker-compose-mode
-	dockerfile-mode
+	;; docker-compose-mode
+	;; dockerfile-mode
 
 	;; list library for emacs
 	dash
 	;; collection of useful combinators for emacs lisp
-	dash-functional
+	;; dash-functional
 
 	;; major modes for yaml
-	yaml-mode
+	;; yaml-mode
 
 	;; major modes for markdown
-	markdown-mode
+	;; markdown-mode
 
 	;; major modes for lua
-	lua-mode
+	;; lua-mode
 
 	;; major modes for fvwm config files
-	fvwm-mode
+	;; fvwm-mode
 
 	;; treat undo history as a tree
 	;; undo-tree
@@ -90,14 +90,14 @@
 	
 	;; makes handling lisp expressions much, much easier
 	;; Cheatsheet: http://www.emacswiki.org/emacs/PareditCheatsheet
-	paredit
+	;; paredit
 
 	;; key bindings and code colorization for Clojure
 	;; https://github.com/clojure-emacs/clojure-mode
-	clojure-mode
+	;; clojure-mode
 
 	;; extra syntax highlighting for clojure
-	clojure-mode-extra-font-locking
+	;; clojure-mode-extra-font-locking
 
 	;; integration with a Clojure REPL
 	;; https://github.com/clojure-emacs/cider
@@ -117,11 +117,11 @@
 	;; projectile
 
 	;; colorful parenthesis matching
-	rainbow-delimiters
+	;; rainbow-delimiters
 
 	;; solarized theme
-	solarized-theme
-	
+	;; solarized-theme
+
 	;; edit html tags like sexps
 	;; tagedit
 
@@ -129,37 +129,40 @@
 	which-key
 
 	;; xkcd
-	xkcd
+	;; xkcd
 
 	;; Clojure exercises
-	4clojure
+	;; 4clojure
 
 	;; needed by org-mode to generate HTML
-	htmlize
+	;; htmlize
 
 	;; R
-	ess
+	;; ess
 	;; ess-R-data-view
-	ess-smart-equals
+	;; ess-smart-equals
 	;; ess-smart-underscore
 	;; ess-view
-	polymode
-	poly-markdown
-	poly-R
+	;; polymode
+	;; poly-markdown
+	;; poly-R
 
 	use-package
 
-	mwim
+	;; mwim
 
-	flycheck
+	;; flycheck
 
 	ws-butler
 
-	csv-mode
+	;; csv-mode
 
-	protobuf-mode
+	;; protobuf-mode
 
-	projectile
+	;; projectile
+
+	;; tree-sitter
+	;; tree-sitter-langs
 	)
       )
 
