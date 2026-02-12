@@ -167,3 +167,13 @@
 ;; (global-set-key (kbd "<home>") 'mwim-beginning-of-line-or-code)
 ;; (global-set-key (kbd "<end>") 'mwim-end-of-line-or-code)
 (global-set-key (kbd "<C-tab>") #'mwim)
+
+(defvar my-special-map
+  (let ((map (make-sparse-keymap)))
+    (define-key map "s" 'start-kbd-macro)
+    (define-key map "e" 'end-kbd-macro)
+    (define-key map "r" 'call-last-kbd-macro)
+    map)
+  "My special key map.")
+
+(global-set-key (kbd "C-c n") my-special-map)
