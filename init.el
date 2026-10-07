@@ -306,6 +306,19 @@ If the new path's directories does not exist, create them."
     bpath
     ))
 
+;; Enable backups (default is t, but explicit is better)
+(setq make-backup-files t)
+
+;; Versioned backups with auto-cleanup
+(setq version-control 't
+      kept-old-versions 2
+      kept-new-versions 2
+      delete-old-versions t)
+
+;; Fix hard links and copy safely
+(setq backup-by-copying-when-linked t
+      backup-by-copying t)  ; Optional but recommended
+
 (setq make-backup-file-name-function 'my/backup-file-name)
 
 (setq auto-save-list-file-prefix (my/rel-to-emacs-dir-path ".auto-save-list/saves-"))
